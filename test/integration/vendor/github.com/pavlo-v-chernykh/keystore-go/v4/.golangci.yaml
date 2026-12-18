@@ -1,0 +1,55 @@
+version: "2"
+run:
+  modules-download-mode: readonly
+linters:
+  default: all
+  disable:
+    - err113
+    - exhaustruct
+    - exhaustruct_v5
+    - funlen
+    - gochecknoglobals
+    - gomoddirectives
+    - gomodguard # deprecated, replaced by gomodguard_v2 (enabled)
+    - makezero
+    - varnamelen
+    - wsl # deprecated, replaced by wsl_v5 (enabled)
+  settings:
+    cyclop:
+      max-complexity: 15
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters:
+          - dupl
+          - paralleltest
+          - testpackage
+      - linters:
+          - gosec
+        text: 'G401: '
+      - linters:
+          - gosec
+        text: 'G505: '
+      - path: (.+)\.go$
+        text: import '.*' is not allowed from list 'Main'
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+formatters:
+  enable:
+    - gci
+    - gofumpt
+    - goimports
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
